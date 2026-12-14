@@ -1,3 +1,119 @@
-from django.shortcuts import render
+from rest_framework import status
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
 
+from alumnos_app.models import Alumno, AsignaturaSemestre
+from alumnos_app.serializers import AlumnoSerializer, AsignaturaSemestreSerializer
+
+#### Alumnos ####
 # Create your views here.
+@api_view(['POST','PUT'])
+def crear_Alumno(request):
+    datos_Alumno_deserializado = AlumnoSerializer(data=request.data)
+
+    if datos_Alumno_deserializado.is_valid(): # Validar básico
+        datos_Alumno_deserializado.save() # Guardar
+        return Response(datos_Alumno_deserializado.data, status=status.HTTP_201_CREATED)
+    else:
+        return Response(datos_Alumno_deserializado.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
+@api_view(['PATCH'])
+def modificar_Alumno(request, id):
+    try:
+        Alumno_seleccionado = Alumno.objects.get(id=id)
+        serializado = AlumnoSerializer(Alumno_seleccionado, data=request.data) # request.data = datos modificados desde frontend
+
+        if serializado.is_valid(): # Verifica si cumple con los datos básicos
+            serializado.save()
+            return Response(serializado.data, status=status.HTTP_202_ACCEPTED)
+    except:
+        return Response(status=status.HTTP_400_BAD_REQUEST)
+
+@api_view(['DELETE'])
+def borrar_Alumno(request, id):
+    try:
+        Alumno_obtenido = Alumno.objects.get(id=id)
+        Alumno_obtenido.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+    except:
+        return Response(status=status.HTTP_404_NOT_FOUND)
+
+@api_view(['GET'])
+def listar_Alumnos(request):
+    try:
+        listado_Alumnos = Alumno.objects.all()  # SELECT * FROM cliente;
+        serializado = AlumnoSerializer(listado_Alumnos, many=True)  # Convertimos a JSON
+
+        return Response(serializado.data, status=status.HTTP_200_OK)
+    except:
+        return Response(status=status.HTTP_400_BAD_REQUEST)
+
+
+@api_view(['GET'])
+def listar_Alumno(request, id):
+    try:
+        Alumno_obtenido = Alumno.objects.get(id=id)
+        serializado = AlumnoSerializer(Alumno_obtenido, many=False) # Al ser 1 resultado es many=False
+
+        return Response(serializado.data, status=status.HTTP_200_OK)
+    except:
+        return Response(status=status.HTTP_404_NOT_FOUND)
+
+##### AsignaturaSemestre #####
+
+
+@api_view(['POST','PUT'])
+def crear_AsignaturaSemestre(request):
+    datos_AsignaturaSemestre_deserializado = AsignaturaSemestreSerializer(data=request.data)
+
+    if datos_AsignaturaSemestre_deserializado.is_valid(): # Validar básico
+        datos_AsignaturaSemestre_deserializado.save() # Guardar
+        return Response(datos_AsignaturaSemestre_deserializado.data, status=status.HTTP_201_CREATED)
+    else:
+        return Response(datos_AsignaturaSemestre_deserializado.errors, status=status.HTTP_400_BAD_REQUEST)
+
+@api_view(['PATCH'])
+def modificar_AsignaturaSemestre(request, id):
+    try:
+        AsignaturaSemestre_seleccionado = AsignaturaSemestre.objects.get(id=id)
+        serializado = AsignaturaSemestreSerializer(AsignaturaSemestre_seleccionado, data=request.data) # request.data = datos modificados desde frontend
+
+        if serializado.is_valid(): # Verifica si cumple con los datos básicos
+            serializado.save()
+            return Response(serializado.data, status=status.HTTP_202_ACCEPTED)
+    except:
+        return Response(status=status.HTTP_400_BAD_REQUEST)
+
+@api_view(['DELETE'])
+def borrar_AsignaturaSemestre(request, id):
+    try:
+        AsignaturaSemestre_obtenido = AsignaturaSemestre.objects.get(id=id)
+        AsignaturaSemestre_obtenido.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
+    except:
+        return Response(status=status.HTTP_404_NOT_FOUND)
+
+@api_view(['GET'])
+def listar_AsignaturaSemestres(request):
+    try:
+        listado_AsignaturaSemestres = AsignaturaSemestre.objects.all()  # SELECT * FROM cliente;
+        serializado = AsignaturaSemestreSerializer(listado_AsignaturaSemestres, many=True)  # Convertimos a JSON
+
+        return Response(serializado.data, status=status.HTTP_200_OK)
+    except:
+        return Response(status=status.HTTP_400_BAD_REQUEST)
+
+
+@api_view(['GET'])
+def listar_AsignaturaSemestre(request, id):
+    try:
+        AsignaturaSemestre_obtenido = AsignaturaSemestre.objects.get(id=id)
+        serializado = AsignaturaSemestreSerializer(AsignaturaSemestre_obtenido, many=False) # Al ser 1 resultado es many=False
+
+        return Response(serializado.data, status=status.HTTP_200_OK)
+    except:
+        return Response(status=status.HTTP_404_NOT_FOUND)
+
+
+

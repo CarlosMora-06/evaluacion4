@@ -16,3 +16,27 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+
+from login_app.views import *
+from alumnos_app.views import crear_Alumno,modificar_Alumno,borrar_Alumno,listar_Alumnos,listar_Alumno,crear_AsignaturaSemestre,modificar_AsignaturaSemestre,borrar_AsignaturaSemestre,listar_AsignaturaSemestres,listar_AsignaturaSemestre
+
+urlpatterns = [
+    path('login',login),
+    path('logout',logout),
+
+    path('admin/', admin.site.urls),
+    path('alumno/agregar', crear_Alumno),
+    path('alumno', listar_Alumnos),
+    path('alumno/<int:id>', listar_Alumno),
+    path('alumno/eliminar/<int:id>', borrar_Alumno),
+    path('alumno/modificar/<int:id>', modificar_Alumno),
+
+    path('admin/', admin.site.urls),
+    path('asignatura_semestre/agregar', crear_AsignaturaSemestre),
+    path('asignatura_semestres', listar_AsignaturaSemestres),
+    path('asignatura_semestre/<int:id>', listar_AsignaturaSemestre),
+    path('asignatura_semestre/eliminar/<int:id>', borrar_AsignaturaSemestre),
+    path('asignatura_semestre/modificar/<int:id>', modificar_AsignaturaSemestre)
+
+
+]

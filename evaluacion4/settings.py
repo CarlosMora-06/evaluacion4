@@ -38,7 +38,9 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'rest_framework', # Aquí se añade djangorestframework
-    'alumnos_app' # Aplicación creada y añadida
+    'rest_framework.authtoken',
+    'alumnos_app', # Aplicación creada y añadida
+    'login_app',
 ]
 
 MIDDLEWARE = [
@@ -130,4 +132,13 @@ MAILERS = {
     'default': {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
+}
+
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework.authentication.TokenAuthentication',
+    ),
+    'DEFAULT_PERMISSION_CLASSES': (
+        'rest_framework.permissions.IsAuthenticated',
+    )
 }
