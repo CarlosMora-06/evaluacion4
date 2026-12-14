@@ -22,13 +22,17 @@ def crear_Alumno(request):
 def modificar_Alumno(request, id):
     try:
         Alumno_seleccionado = Alumno.objects.get(id=id)
-        serializado = AlumnoSerializer(Alumno_seleccionado, data=request.data) # request.data = datos modificados desde frontend
+        serializado = AlumnoSerializer(
+            Alumno_seleccionado,data=request.data,partial=True)
 
-        if serializado.is_valid(): # Verifica si cumple con los datos básicos
+        if serializado.is_valid():
             serializado.save()
-            return Response(serializado.data, status=status.HTTP_202_ACCEPTED)
-    except:
-        return Response(status=status.HTTP_400_BAD_REQUEST)
+            return Response(serializado.data, status=status.HTTP_200_OK)
+
+        return Response(serializado.errors, status=status.HTTP_400_BAD_REQUEST)
+
+    except Alumno.DoesNotExist:
+        return Response(status=status.HTTP_404_NOT_FOUND)
 
 @api_view(['DELETE'])
 def borrar_Alumno(request, id):
