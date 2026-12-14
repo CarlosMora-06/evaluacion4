@@ -1,5 +1,5 @@
 """
-WSGI config for evaluacion4 project.
+WSGI config for u2_proyecto1 project.
 
 It exposes the WSGI callable as a module-level variable named ``application``.
 
