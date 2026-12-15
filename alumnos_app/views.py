@@ -77,17 +77,36 @@ def crear_AsignaturaSemestre(request):
     else:
         return Response(datos_AsignaturaSemestre_deserializado.errors, status=status.HTTP_400_BAD_REQUEST)
 
+
 @api_view(['PATCH'])
 def modificar_AsignaturaSemestre(request, id):
     try:
         AsignaturaSemestre_seleccionado = AsignaturaSemestre.objects.get(id=id)
-        serializado = AsignaturaSemestreSerializer(AsignaturaSemestre_seleccionado, data=request.data) # request.data = datos modificados desde frontend
 
-        if serializado.is_valid(): # Verifica si cumple con los datos básicos
+        serializado = AsignaturaSemestreSerializer(
+            AsignaturaSemestre_seleccionado,
+            data=request.data,
+            partial=True
+        )
+
+        if serializado.is_valid():
             serializado.save()
-            return Response(serializado.data, status=status.HTTP_202_ACCEPTED)
-    except:
-        return Response(status=status.HTTP_400_BAD_REQUEST)
+            return Response(
+                serializado.data,
+                status=status.HTTP_200_OK
+            )
+
+        return Response(
+            serializado.errors,
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    except AsignaturaSemestre.DoesNotExist:
+        return Response(
+            {'error': 'Asignatura no encontrada'},
+            status=status.HTTP_404_NOT_FOUND
+        )
+
 
 @api_view(['DELETE'])
 def borrar_AsignaturaSemestre(request, id):

@@ -31,7 +31,6 @@ urlpatterns = [
     path('alumno/eliminar/<int:id>', borrar_Alumno),
     path('alumno/modificar/<int:id>', modificar_Alumno),
 
-    path('admin/', admin.site.urls),
     path('asignatura_semestre/agregar', crear_AsignaturaSemestre),
     path('asignatura_semestres', listar_AsignaturaSemestres),
     path('asignatura_semestre/<int:id>', listar_AsignaturaSemestre),

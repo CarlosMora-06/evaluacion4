@@ -70,7 +70,7 @@ TEMPLATES = [
     },
 ]
 
-WSGI_APPLICATION = 'u2_proyecto1.wsgi.application'
+WSGI_APPLICATION = 'evaluacion4.wsgi.application'
 
 
 # Database
