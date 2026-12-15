@@ -49,5 +49,5 @@ def logout(request):
         {
             "message": "Usuario ha cerrado la sesión correctamente"
         },
-        status=status.HTTP_200_OK
+        status=status.HTTP_202_ACCEPTED
     )

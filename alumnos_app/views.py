@@ -151,4 +151,29 @@ def listar_AsignaturaSemestre(request, id):
         return Response(status=status.HTTP_404_NOT_FOUND)
 
 
+######### Asignatura del alimno #########
+
+@api_view(['GET'])
+@permission_classes([IsAuthenticated])
+def asignaturas_de_alumno(request, id):
+    try:
+        alumno = Alumno.objects.get(id=id)
+    except Alumno.DoesNotExist:
+        return Response(
+            {"error": "Alumno no encontrado"},
+            status=status.HTTP_404_NOT_FOUND
+        )
+
+    asignaturas = AsignaturaSemestre.objects.filter(
+        alumno=alumno,
+        nota_final__gte=4.0
+    )
+
+    serializer = AsignaturaSemestreSerializer(
+        asignaturas,
+        many=True
+    )
+
+    return Response(serializer.data, status=status.HTTP_200_OK)
+
 

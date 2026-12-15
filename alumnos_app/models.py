@@ -9,7 +9,7 @@ class Alumno(models.Model):
     rut = models.CharField(max_length=12, unique=True, null=False)
     nombres = models.CharField(max_length=100, null=False)
     apellidos = models.CharField(max_length=100, null=False)
-    email = models.CharField(max_length=100, null=False)
+    email = models.EmailField(max_length=100, null=False)
     carrera = models.CharField(max_length=100, null=False)
 
     class Meta:
@@ -31,7 +31,7 @@ class AsignaturaSemestre(models.Model):
         max_digits=2,
         decimal_places=1,
         validators=[
-            MinValueValidator(Decimal('1.0')),
+            MinValueValidator(Decimal('4.0')),
             MaxValueValidator(Decimal('7.0'))
         ]
     )
