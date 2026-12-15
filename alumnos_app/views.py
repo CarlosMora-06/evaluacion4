@@ -4,10 +4,13 @@ from rest_framework.response import Response
 
 from alumnos_app.models import Alumno, AsignaturaSemestre
 from alumnos_app.serializers import AlumnoSerializer, AsignaturaSemestreSerializer
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import IsAuthenticated, AllowAny
 
 #### Alumnos ####
 # Create your views here.
 @api_view(['POST','PUT'])
+@permission_classes([IsAuthenticated])
 def crear_Alumno(request):
     datos_Alumno_deserializado = AlumnoSerializer(data=request.data)
 
@@ -19,6 +22,7 @@ def crear_Alumno(request):
 
 
 @api_view(['PATCH'])
+@permission_classes([IsAuthenticated])
 def modificar_Alumno(request, id):
     try:
         Alumno_seleccionado = Alumno.objects.get(id=id)
@@ -35,6 +39,7 @@ def modificar_Alumno(request, id):
         return Response(status=status.HTTP_404_NOT_FOUND)
 
 @api_view(['DELETE'])
+@permission_classes([IsAuthenticated])
 def borrar_Alumno(request, id):
     try:
         Alumno_obtenido = Alumno.objects.get(id=id)
@@ -44,6 +49,7 @@ def borrar_Alumno(request, id):
         return Response(status=status.HTTP_404_NOT_FOUND)
 
 @api_view(['GET'])
+@permission_classes([IsAuthenticated])
 def listar_Alumnos(request):
     try:
         listado_Alumnos = Alumno.objects.all()  # SELECT * FROM cliente;
@@ -55,19 +61,21 @@ def listar_Alumnos(request):
 
 
 @api_view(['GET'])
+@permission_classes([IsAuthenticated])
 def listar_Alumno(request, id):
     try:
         Alumno_obtenido = Alumno.objects.get(id=id)
         serializado = AlumnoSerializer(Alumno_obtenido, many=False) # Al ser 1 resultado es many=False
 
         return Response(serializado.data, status=status.HTTP_200_OK)
-    except:
+    except Alumno.DoesNotExist:
         return Response(status=status.HTTP_404_NOT_FOUND)
 
 ##### AsignaturaSemestre #####
 
 
 @api_view(['POST','PUT'])
+@permission_classes([IsAuthenticated])
 def crear_AsignaturaSemestre(request):
     datos_AsignaturaSemestre_deserializado = AsignaturaSemestreSerializer(data=request.data)
 
@@ -79,6 +87,7 @@ def crear_AsignaturaSemestre(request):
 
 
 @api_view(['PATCH'])
+@permission_classes([IsAuthenticated])
 def modificar_AsignaturaSemestre(request, id):
     try:
         AsignaturaSemestre_seleccionado = AsignaturaSemestre.objects.get(id=id)
@@ -109,6 +118,7 @@ def modificar_AsignaturaSemestre(request, id):
 
 
 @api_view(['DELETE'])
+@permission_classes([IsAuthenticated])
 def borrar_AsignaturaSemestre(request, id):
     try:
         AsignaturaSemestre_obtenido = AsignaturaSemestre.objects.get(id=id)
@@ -118,6 +128,7 @@ def borrar_AsignaturaSemestre(request, id):
         return Response(status=status.HTTP_404_NOT_FOUND)
 
 @api_view(['GET'])
+@permission_classes([IsAuthenticated])
 def listar_AsignaturaSemestres(request):
     try:
         listado_AsignaturaSemestres = AsignaturaSemestre.objects.all()  # SELECT * FROM cliente;
@@ -129,6 +140,7 @@ def listar_AsignaturaSemestres(request):
 
 
 @api_view(['GET'])
+@permission_classes([IsAuthenticated])
 def listar_AsignaturaSemestre(request, id):
     try:
         AsignaturaSemestre_obtenido = AsignaturaSemestre.objects.get(id=id)
