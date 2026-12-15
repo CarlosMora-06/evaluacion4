@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from mascotas.models import Alumno,AsignaturaSemestre
+from alumnos_app.models import Alumno,AsignaturaSemestre
 
 class AlumnoSerializer(serializers.ModelSerializer):
     class Meta:
